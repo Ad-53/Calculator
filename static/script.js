@@ -11,6 +11,8 @@ let number1 = '';
 let number2 = '';
 let operation = '';
 
+let result = '';
+
 const opSymbols = {
   '+': '+',
   '-': '−',
@@ -63,11 +65,15 @@ backspaceButton.addEventListener('click', () => {
 equalsButton.addEventListener('click', () => {
   if (number1 === '' || operation === '' || number2 === '') return;
 
-  sendToBackend(number1, number2, operation);
+  
 });
 
 function updateDisplay() {
-  const opDisplay = operation ? opSymbols[operation] : '';
-  expressionEl.textContent = `${number1} ${opDisplay} ${number2}`.trim();
-  resultEl.textContent = number1 === '' ? '0' : (operation === '' ? number1 : (number2 === '' ? number1 : `${number1}${opDisplay}${number2}`));
+  if (result == ''){
+    const opDisplay = operation ? opSymbols[operation] : '';
+    expressionEl.textContent = `${number1} ${opDisplay} ${number2}`.trim();
+    resultEl.textContent = number1 === '' ? '0' : (operation === '' ? number1 : (number2 === '' ? number1 : `${number1}${opDisplay}${number2}`));
+  }else{
+    resultEl.textContent = result;
+  }  
 }
