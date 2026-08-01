@@ -64,7 +64,7 @@ backspaceButton.addEventListener('click', () => {
 
 equalsButton.addEventListener('click', () => {
   if (number1 === '' || operation === '' || number2 === '') return;
-  result = sendCalculation();
+  result = await sendCalculation();
   
   updateDisplay()
 });
