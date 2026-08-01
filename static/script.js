@@ -64,8 +64,9 @@ backspaceButton.addEventListener('click', () => {
 
 equalsButton.addEventListener('click', () => {
   if (number1 === '' || operation === '' || number2 === '') return;
-
+  result = sendCalculation();
   
+  updateDisplay()
 });
 
 function updateDisplay() {
@@ -76,4 +77,28 @@ function updateDisplay() {
   }else{
     resultEl.textContent = result;
   }  
+}
+
+async function sendCalculation() {
+    const payload = {
+        numA: number1,
+        numB: number2,
+        operation: operation
+    };
+
+    try{
+        const response = await fetch('/api/calculate',{
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+        return data['result'];
+    
+    } catch (error) {
+        return `ERROR: ${error}`;
+    }
+
+
 }
