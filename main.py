@@ -5,6 +5,8 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from calculator import add, subtract, multiply, divide 
+
 app = FastAPI()
 
 #makes it so the static files load when running the website
@@ -14,3 +16,21 @@ app.mount("/static", StaticFiles(directory="static"), "static")
 @app.get("/")
 async def root():
     return FileResponse("template/index.html")
+
+@app.post("/api/calculate")
+async def calculate(data:dict):
+    numA = data['numA']
+    numB = data['numB']
+    operator = data['operator']
+
+    result = {'result': ''}
+    if operator == '+':
+        result['result'] = add(numA, numB)
+    elif operator == '-':
+        result['result'] = subtract(numA, numB)
+    elif operator == '*':
+        result['result'] = multiply(numA, numB)
+    elif operator == '/':
+        result['result'] = divide(numA, numB)
+
+    return result
