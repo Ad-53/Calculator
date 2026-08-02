@@ -19,8 +19,8 @@ async def root():
 
 @app.post("/api/calculate")
 async def calculate(data:dict):
-    numA = float(data['numA']) if '.' in data['numA'] else int(data['numA'])
-    numB = float(data['numB']) if '.' in data['numB'] else int(data['numB'])
+    numA = correctType(data['numA'])
+    numB = correctType(data['numB'])
     operator = data['operator']
 
     result = {'result': ''}
@@ -33,5 +33,7 @@ async def calculate(data:dict):
     elif operator == '/':
         result['result'] = divide(numA, numB)
 
+    if '.' in result['result']:
+        result['result'] = str(round(float(result['result']),6)) 
 
     return result
