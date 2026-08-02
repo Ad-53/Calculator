@@ -19,8 +19,8 @@ async def root():
 
 @app.post("/api/calculate")
 async def calculate(data:dict):
-    numA = data['numA']
-    numB = data['numB']
+    numA = float(data['numA'])
+    numB = float(data['numB'])
     operator = data['operator']
 
     result = {'result': ''}
