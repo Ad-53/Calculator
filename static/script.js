@@ -11,6 +11,8 @@ let number1 = '';
 let number2 = '';
 let operation = '';
 
+let result = '';
+
 const opSymbols = {
   '+': '+',
   '-': '−',
@@ -20,6 +22,7 @@ const opSymbols = {
 
 numberButtons.forEach(button => {
   button.addEventListener('click', () => {
+    if (result != ''){clearResult();}
     const value = button.dataset.value;
 
     if (operation === '') {
@@ -34,6 +37,7 @@ numberButtons.forEach(button => {
 
 operatorButtons.forEach(button => {
   button.addEventListener('click', () => {
+    if (result != ''){clearResult();}    
     if (number1 === '' || operation !== '') return;
 
     operation = button.dataset.value;
@@ -45,10 +49,12 @@ clearButton.addEventListener('click', () => {
   number1 = '';
   number2 = '';
   operation = '';
+  result = '';
   updateDisplay();
 });
 
 backspaceButton.addEventListener('click', () => {
+  if (result != ''){clearResult();}
   if (operation === '') {
     number1 = number1.slice(0, -1);
   } else if (number2 !== '') {
@@ -56,18 +62,47 @@ backspaceButton.addEventListener('click', () => {
   } else {
     operation = '';
   }
-
   updateDisplay();
 });
 
-equalsButton.addEventListener('click', () => {
+equalsButton.addEventListener('click', async() => {
   if (number1 === '' || operation === '' || number2 === '') return;
-
-  sendToBackend(number1, number2, operation);
+  const payload = {
+    numA:number1,
+    numB:number2,
+    operator:operation
+  };
+  try{
+    const response = await fetch('/api/calculate', {
+      method:'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    result = data.result;
+  } catch(error) {
+    result = `ERROR: ${error}`;
+  }
+  updateDisplay()
+  clearInput()
 });
 
 function updateDisplay() {
-  const opDisplay = operation ? opSymbols[operation] : '';
-  expressionEl.textContent = `${number1} ${opDisplay} ${number2}`.trim();
-  resultEl.textContent = number1 === '' ? '0' : (operation === '' ? number1 : (number2 === '' ? number1 : `${number1}${opDisplay}${number2}`));
+  if (result == ''){
+    const opDisplay = operation ? opSymbols[operation] : '';
+    expressionEl.textContent = `${number1} ${opDisplay} ${number2}`.trim();
+    resultEl.textContent = number1 === '' ? '0' : (operation === '' ? number1 : (number2 === '' ? number1 : `${number1}${opDisplay}${number2}`));
+  }else{
+    resultEl.textContent = result;
+  }  
+}
+
+function clearInput(){
+  number1 = '';
+  number2 = '';
+  operation = '';
+}
+
+function clearResult(){
+  result = ''
 }
