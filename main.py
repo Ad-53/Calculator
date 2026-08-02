@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from calculator import add, subtract, multiply, divide 
+from calculator import add, subtract, multiply, divide, correctType 
 
 app = FastAPI()
 
@@ -32,5 +32,6 @@ async def calculate(data:dict):
         result['result'] = multiply(numA, numB)
     elif operator == '/':
         result['result'] = divide(numA, numB)
+
 
     return result

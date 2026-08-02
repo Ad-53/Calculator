@@ -18,3 +18,8 @@ def divide(numA, numB):
     else:
         return str(numA / numB)    
 
+def correctType(num:str):
+    '''
+    converts a string number into a float or int
+    '''
+    return float(num) if '.' in num else int (num)
