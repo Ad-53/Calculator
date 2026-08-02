@@ -22,6 +22,7 @@ const opSymbols = {
 
 numberButtons.forEach(button => {
   button.addEventListener('click', () => {
+    if (result != ''){clearResult();}
     const value = button.dataset.value;
 
     if (operation === '') {
@@ -36,6 +37,7 @@ numberButtons.forEach(button => {
 
 operatorButtons.forEach(button => {
   button.addEventListener('click', () => {
+    if (result != ''){clearResult();}    
     if (number1 === '' || operation !== '') return;
 
     operation = button.dataset.value;
@@ -47,10 +49,12 @@ clearButton.addEventListener('click', () => {
   number1 = '';
   number2 = '';
   operation = '';
+  result = '';
   updateDisplay();
 });
 
 backspaceButton.addEventListener('click', () => {
+  if (result != ''){clearResult();}
   if (operation === '') {
     number1 = number1.slice(0, -1);
   } else if (number2 !== '') {
@@ -58,7 +62,6 @@ backspaceButton.addEventListener('click', () => {
   } else {
     operation = '';
   }
-
   updateDisplay();
 });
 
@@ -81,6 +84,7 @@ equalsButton.addEventListener('click', async() => {
     result = `ERROR: ${error}`;
   }
   updateDisplay()
+  clearInput()
 });
 
 function updateDisplay() {
@@ -91,4 +95,14 @@ function updateDisplay() {
   }else{
     resultEl.textContent = result;
   }  
+}
+
+function clearInput(){
+  number1 = '';
+  number2 = '';
+  operation = '';
+}
+
+function clearResult(){
+  result = ''
 }
